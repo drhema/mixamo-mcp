@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Mixamo Local Bridge</title>
+  <style>
+    body { font: 14px/1.45 system-ui, sans-serif; margin: 16px; min-width: 310px; }
+    label, output { display: block; margin: 10px 0; }
+    input { box-sizing: border-box; width: 100%; padding: 4px; }
+    button { padding: 5px 9px; }
+    output { white-space: pre-wrap; }
+    [hidden] { display: none; }
+  </style>
+</head>
+<body>
+  <form id="connect">
+    <label>Local API port <input id="port" value="8765" type="number" min="1" max="65535" required></label>
+    <label>Local API key <input id="key" type="password" autocomplete="off" required></label>
+    <button>Connect this Mixamo tab</button>
+  </form>
+  <section id="bound" hidden>
+    <button id="refresh">Refresh status</button>
+    <button id="disconnect">Disconnect tab</button>
+  </section>
+  <output id="status" aria-live="polite"></output>
+  <button id="confirm" hidden>Confirm uploaded model</button>
+  <label id="recover" hidden>Choose the FBX exported by the connected tab for this step
+    <input id="file" type="file" accept=".fbx">
+  </label>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "Mixamo Local Bridge",
+  "version": "1.0.0",
+  "description": "Connect one Mixamo tab to your local Blender workflow.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAqn5lQ2Cbf5o99FqnM35SApONdRzhUsVf0jF8fVR4+xBf5btDf2hwDigBMTzExQ4mAY3nnDTaQ8vFbX7TuhjxyLZy65/rAlYtFiXuNQ6HdDq2d/LpLTAgbB3lD4DecwcOUx34eXY93G0yWpfmQNKPMPMt1Av+7jh7fJEQdOUI0eCsH+QguEHtb2g3l1v0lYEAlnlEiixtaA7SYMYCFBNh5rVNfcpeoKT8anEUP0XICNepUZM8f845in3qKLys6yrOOy8eZW8qKeU5GQXw/CFjEBhGEHq1oiZ3bXRuI82SqB1AEBNXSFQHHy98uf2vQvF5WDrC/DFlfuGSzy78DuzABQIDAQAB",
+  "minimum_chrome_version": "120",
+  "permissions": [
+    "storage",
+    "alarms",
+    "downloads",
+    "webNavigation",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1/*",
+    "https://www.mixamo.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.mixamo.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
