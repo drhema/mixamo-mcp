@@ -21,8 +21,8 @@ dependencies = [
 ]
 
 [project.urls]
-Repository = "https://github.com/drhema/mixamo-local-mcp-for-llms"
-Issues = "https://github.com/drhema/mixamo-local-mcp-for-llms/issues"
+Repository = "https://github.com/drhema/mixamo-mcp"
+Issues = "https://github.com/drhema/mixamo-mcp/issues"
 
 [project.optional-dependencies]
 test = ["pytest>=8,<10"]

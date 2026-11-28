@@ -159,7 +159,7 @@ def create_server(client: LocalClient) -> MCPServer:
         """Save a character's available neutral FBX rig or template .blend under the output directory. Returns the relative filename and byte count."""
         return call(client.save_character_file, character_id, kind, relative_path)
 
-    return MCPServer("mixamo-local", title="Mixamo Local MCP for LLMs", tools=tools, log_level="WARNING",
+    return MCPServer("mixamo-mcp", title="Mixamo MCP", tools=tools, log_level="WARNING",
                      instructions="Use local character IDs for exports. Check job state before saving an artifact. "
                                   "Relay browser or login instructions to the user without requesting credentials in chat.")
 
@@ -189,7 +189,7 @@ def create_http_app(server: MCPServer, port: int):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Run Mixamo Local MCP for LLMs")
+    parser = argparse.ArgumentParser(description="Run mixamo-mcp for local LLM clients")
     parser.add_argument("--transport", choices=("stdio", "streamable-http"), default="stdio")
     parser.add_argument("--port", type=int, default=8766, help="Loopback MCP port for Streamable HTTP (default 8766)")
     args = parser.parse_args()

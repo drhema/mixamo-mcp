@@ -1,6 +1,6 @@
-# Mixamo Local MCP for LLMs
+# mixamo-mcp
 
-Give Claude Desktop, ChatGPT, Python scripts, and Blender access to a local Mixamo workflow. Search the catalog, choose a motion, adjust its controls, and save an animated FBX on your Mac. Use a library character, upload your own humanoid, or create a rigged stickman with custom proportions and colors.
+A local MCP server for LLMs and a Python REST API for Mixamo and Blender. Use it with Claude Desktop, ChatGPT, or your own scripts. Search the catalog, choose a motion, adjust its controls, and save an animated FBX on your Mac. Use a library character, upload your own humanoid, or create a rigged stickman with custom proportions and colors.
 
 The service is for one Mac user and one Mixamo account. You can try the stickman workflow entirely offline. Library search uses Mixamo over the network. Uploads go to Adobe through a signed-in Chrome tab, and direct account exports use a Mixamo session token entered in a local terminal. The project is an independent client for the Mixamo website. Adobe can change the site protocol and editor controls.
 
@@ -9,7 +9,7 @@ The service is for one Mac user and one Mixamo account. You can try the stickman
 Install Python 3.11 or newer and Blender. The build and import workflows have been exercised with Blender 5.x. Browser-assisted uploads and exports also need Chrome 120 or newer, an Adobe account, and this repository’s unpacked extension. An MCP client is optional for Python and REST users.
 
 ```sh
-git clone https://github.com/drhema/mixamo-local-mcp-for-llms.git mixamo-mcp
+git clone https://github.com/drhema/mixamo-mcp.git
 cd mixamo-mcp
 python3 -m venv .venv
 .venv/bin/python -m pip install -e '.[test]'
@@ -51,7 +51,7 @@ In Claude Desktop for macOS, open the **Local MCP servers** settings under **Des
 ```json
 {
   "mcpServers": {
-    "mixamo-local": {
+    "mixamo-mcp": {
       "command": "/absolute/path/to/mixamo-mcp/.venv/bin/mixamo-mcp",
       "args": []
     }
@@ -59,7 +59,7 @@ In Claude Desktop for macOS, open the **Local MCP servers** settings under **Des
 }
 ```
 
-Quit and reopen Claude Desktop, select the Mixamo tools, and ask for the local session status. For custom directories, add an `env` object inside `mixamo-local` with absolute paths for `MIXAMO_DATA_DIR`, `MIXAMO_INPUT_DIR`, or `MIXAMO_OUTPUT_DIR`. The default transport is stdio. Claude launches its own MCP process.
+Quit and reopen Claude Desktop, select the Mixamo tools, and ask for the local session status. For custom directories, add an `env` object inside `mixamo-mcp` with absolute paths for `MIXAMO_DATA_DIR`, `MIXAMO_INPUT_DIR`, or `MIXAMO_OUTPUT_DIR`. The default transport is stdio. Claude launches its own MCP process.
 
 ### ChatGPT via OpenAI Secure MCP Tunnel
 
@@ -76,7 +76,7 @@ ChatGPT on the web can reach this Mac through an outbound Secure MCP Tunnel. The
    tunnel-client run --profile mixamo
    ```
 
-3. Open ChatGPT Plugins and choose **+ → Add custom MCP server**. Name it **Mixamo Local**, choose **Tunnel**, and select or paste the tunnel ID. Choose **No authentication** for the plugin’s stdio connection. The tunnel runtime key stays with `tunnel-client`, and the local REST key stays on your Mac. Review the requested access, create and install the plugin, then select it with `@` in a new conversation. Ask for `get_session_status` to check the connection. [ChatGPT Plugins](https://chatgpt.com/plugins) · [OpenAI custom MCP setup](https://developers.openai.com/api/docs/guides/custom-mcp-server)
+3. Open ChatGPT Plugins and choose **+ → Add custom MCP server**. Name it **mixamo-mcp**, choose **Tunnel**, and select or paste the tunnel ID. Choose **No authentication** for the plugin’s stdio connection. The tunnel runtime key stays with `tunnel-client`, and the local REST key stays on your Mac. Review the requested access, create and install the plugin, then select it with `@` in a new conversation. Ask for `get_session_status` to check the connection. [ChatGPT Plugins](https://chatgpt.com/plugins) · [OpenAI custom MCP setup](https://developers.openai.com/api/docs/guides/custom-mcp-server)
 
 ### Other local MCP clients via HTTP
 
@@ -232,7 +232,7 @@ The signed-in editor test used the official website. A live account-token export
 
 ## Contributing
 
-Contributors are welcome. To report a bug, include the Python, Blender, and Chrome versions, steps to reproduce it, and the job’s public status or error code. A small synthetic test file can help. Remove account tokens, signed URLs, local keys, and private artwork before sharing a report. [Open an issue](https://github.com/drhema/mixamo-local-mcp-for-llms/issues)
+Contributors are welcome. To report a bug, include the Python, Blender, and Chrome versions, steps to reproduce it, and the job’s public status or error code. A small synthetic test file can help. Remove account tokens, signed URLs, local keys, and private artwork before sharing a report. [Open an issue](https://github.com/drhema/mixamo-mcp/issues)
 
 For a first pull request, fork the repository, create a branch from `main`, and install the test dependencies from the macOS guide above. Run `.venv/bin/python -m pytest -q`, then open a pull request against `main` describing the change and which paths you tested with Blender, Mixamo, or simulated responses.
 

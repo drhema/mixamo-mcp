@@ -68,5 +68,5 @@ def test_http_checks_key_host_and_origin(tmp_path, monkeypatch):
                 assert http.post("/mcp", headers={**headers, "Origin": origin}, json=init).status_code == 403
             good = http.post("/mcp", headers=headers, json=init)
             assert good.status_code == 200
-            assert good.json()["result"]["serverInfo"]["name"] == "mixamo-local"
+            assert good.json()["result"]["serverInfo"]["name"] == "mixamo-mcp"
             assert key not in good.text
